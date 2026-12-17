@@ -464,6 +464,7 @@
     .lead-fine { font-family: var(--ff-display); font-size: 0.6rem; letter-spacing: 0.1em; color: var(--text-muted); margin-top: 0.75rem; text-transform: uppercase; }
     .lead-download-btn { display: inline-block; font-family: var(--ff-display); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; background: var(--sun); color: var(--navy); text-decoration: none; padding: 0.9rem 2rem; border-radius: 2px; margin-top: 1.25rem; transition: background 0.2s, color 0.2s; box-shadow: 0 2px 8px rgba(200,160,40,0.25); }
     .lead-download-btn:hover { background: var(--sun-deep); color: #fff; }
+    .booking-step { font-family: var(--ff-display); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--navy); margin-bottom: 0.75rem; }
     .payment-fnf-note { font-family: var(--ff-body); font-size: 0.78rem; color: var(--text-soft); text-align: center; line-height: 1.6; margin-top: 0.75rem; font-style: italic; }
 
     /* ── GIFT ── */
@@ -1270,7 +1271,15 @@
         <div id="nightmares-confirmed-msg" style="display:none; text-align:center; padding:0.5rem 0;">
           <p class="payment-summary-title" data-i18n="pesadillas.confirmed.title">Schedule your 4 sessions</p>
           <p class="payment-fnf-note" data-i18n="pesadillas.confirmed" style="margin-bottom:1.25rem;">Pick the times that work best for you: select one, confirm it, then repeat until all 4 sessions are booked.</p>
-          <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2IDo9vrKVZko46Hp8biTlIv1X7ZyUrEJEggi0qS_y1h0W0uRne4abqWxnZmn21KUKO7tqaLyJ3?gv=true" style="min-width:300px;width:100%;height:720px;border:none;border-radius:6px;" title="Schedule your 4 sessions"></iframe>
+          <div id="bookingSteps">
+            <p class="booking-step" id="bookingStep">Session 1 of 4</p>
+            <iframe id="bookingCal" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2IDo9vrKVZko46Hp8biTlIv1X7ZyUrEJEggi0qS_y1h0W0uRne4abqWxnZmn21KUKO7tqaLyJ3?gv=true" style="min-width:300px;width:100%;height:720px;border:none;border-radius:6px;" title="Schedule your 4 sessions"></iframe>
+            <button onclick="nextBookingStep()" class="payment-done-btn" id="bookingNextBtn" style="margin-top:1rem;">I booked session 1 — book the next one →</button>
+          </div>
+          <div id="bookingDone" style="display:none; padding:1rem 0;">
+            <p class="payment-summary-title" data-i18n="pesadillas.done.title">All 4 sessions are booked!</p>
+            <p class="payment-fnf-note" data-i18n="pesadillas.done">You'll get a confirmation email for each session. See you soon.</p>
+          </div>
           <p class="payment-fnf-note" style="margin-top:1rem;" data-i18n-html="pesadillas.schedule.help">Any trouble booking? Write to me at <a href="mailto:yoduermoasi@gmail.com">yoduermoasi@gmail.com</a></p>
         </div>
       </div>
@@ -1329,7 +1338,12 @@
         'pesadillas.flow.step2': 'Then schedule your 4 sessions using the calendar that appears — right here on this page.',
         'pesadillas.bold.note': 'Once confirmed, you\'ll see the calendar to book your 4 sessions.',
         'pesadillas.confirmed.title': 'Schedule your 4 sessions',
-        'pesadillas.confirmed': 'Pick the times that work best for you: select one, confirm it, then repeat until all 4 sessions are booked.',
+        'pesadillas.confirmed': 'Pick a time in the calendar and confirm it. Then press the button below the calendar to book the next one, until all 4 sessions are booked.',
+        'pesadillas.step': 'Session {n} of 4',
+        'pesadillas.next': 'I booked session {n} — book the next one →',
+        'pesadillas.last': "I've booked all 4 sessions ✓",
+        'pesadillas.done.title': 'All 4 sessions are booked!',
+        'pesadillas.done': "You'll get a confirmation email for each session. See you soon.",
         'pesadillas.schedule.help': 'Any trouble booking? Write to me at <a href="mailto:yoduermoasi@gmail.com">yoduermoasi@gmail.com</a>',
         'nightmaresGift.modal.title': 'Give 1:1 With Your Nightmares',
         'therapy.num': 'Long-term Therapy',
@@ -1557,7 +1571,12 @@
         'pesadillas.flow.step2': 'Luego agenda tus 4 sesiones usando el calendario que aparece — aquí mismo, en esta página.',
         'pesadillas.bold.note': 'Al confirmar, verás el calendario para agendar tus 4 sesiones.',
         'pesadillas.confirmed.title': 'Agenda tus 4 sesiones',
-        'pesadillas.confirmed': 'Elige los horarios que mejor te convengan: selecciona uno, confírmalo, y repite hasta completar las 4 sesiones.',
+        'pesadillas.confirmed': 'Elige un horario en el calendario y confírmalo. Luego presiona el botón debajo del calendario para agendar la siguiente, hasta completar las 4 sesiones.',
+        'pesadillas.step': 'Sesión {n} de 4',
+        'pesadillas.next': 'Ya agendé la sesión {n} — agendar la siguiente →',
+        'pesadillas.last': 'Ya agendé las 4 sesiones ✓',
+        'pesadillas.done.title': '¡Listo! Tus 4 sesiones están agendadas',
+        'pesadillas.done': 'Recibirás un correo de confirmación por cada sesión. Nos vemos pronto.',
         'pesadillas.schedule.help': '¿Problemas para agendar? Escríbeme a <a href="mailto:yoduermoasi@gmail.com">yoduermoasi@gmail.com</a>',
         'nightmaresGift.modal.title': 'Regala 1:1 con tus pesadillas',
         'therapy.num': 'Terapia a largo plazo',
@@ -1793,6 +1812,7 @@
         if (t[key] !== undefined) el.placeholder = t[key];
       });
       initLeadPopup();
+      renderBookingStep();
     }
 
     /* ── NAV ── */
@@ -2139,6 +2159,31 @@
     function confirmNightmaresPayment() {
       document.getElementById('nightmares-payment-wrap').style.display = 'none';
       document.getElementById('nightmares-confirmed-msg').style.display = 'block';
+    }
+
+    /* Google appointment schedules book one slot at a time, so walk the
+       client through 4 bookings. Kept in sessionStorage to survive a reload. */
+    let bookingStep = 1;
+    try { bookingStep = parseInt(sessionStorage.getItem('pesadillasBookingStep'), 10) || 1; } catch (e) {}
+
+    function renderBookingStep() {
+      const t = translations[currentLang];
+      const done = bookingStep > 4;
+      document.getElementById('bookingSteps').style.display = done ? 'none' : '';
+      document.getElementById('bookingDone').style.display = done ? 'block' : 'none';
+      if (done) return;
+      document.getElementById('bookingStep').textContent = t['pesadillas.step'].replace('{n}', bookingStep);
+      document.getElementById('bookingNextBtn').textContent =
+        bookingStep === 4 ? t['pesadillas.last'] : t['pesadillas.next'].replace('{n}', bookingStep);
+    }
+
+    function nextBookingStep() {
+      bookingStep++;
+      try { sessionStorage.setItem('pesadillasBookingStep', bookingStep); } catch (e) {}
+      const cal = document.getElementById('bookingCal');
+      if (bookingStep <= 4) cal.src = cal.src;
+      renderBookingStep();
+      document.getElementById('nightmares-confirmed-msg').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function proceedToPayment() {

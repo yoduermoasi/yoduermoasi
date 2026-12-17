@@ -105,6 +105,10 @@
     .gift-footer a { font-family: var(--ff-display); font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
     .gift-footer a:hover { color: var(--navy); }
 
+    .booking-step { font-family: var(--ff-display); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--navy); margin-bottom: 0.75rem; }
+    .booking-next { display: block; margin: 1rem auto 0; font-family: var(--ff-display); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; background: transparent; color: var(--navy); border: 1.5px solid var(--navy); padding: 0.75rem 1.75rem; cursor: pointer; border-radius: 3px; transition: background 0.2s, color 0.2s; }
+    .booking-next:hover { background: var(--navy); color: #fff; }
+    .booking-done { text-align: center; padding: 1rem 0; }
     @media (max-width: 600px) {
       .page-wrapper { padding: 2rem 1rem 4rem; }
       .gift-card-body { padding: 1.5rem; }
@@ -202,7 +206,12 @@
           desc:          (from ? from + ' has gifted you' : 'Someone you love has gifted you') + ' the 1:1 With Your Nightmares process with Camila Figueroa — 4 individual sessions to work directly with the nightmares you want to work on and reduce their frequency and intensity. Use the calendar below to schedule your sessions.',
           bookingEyebrow:'Schedule Your Sessions',
           bookingTitle:  'Pick the times that work best for you',
-          bookingSub:    'Select a time, confirm it, then repeat until all 4 sessions are booked.',
+          bookingSub:    'Pick a time in the calendar and confirm it. Then press the button below the calendar to book the next one, until all 4 sessions are booked.',
+          step:          'Session {n} of 4',
+          next:          'I booked session {n} — book the next one →',
+          last:          "I've booked all 4 sessions ✓",
+          doneTitle:     'All 4 sessions are booked!',
+          done:          "You'll get a confirmation email for each session. See you soon.",
           pageTitle:     'A 1:1 With Your Nightmares Gift · yoduermoasi',
         },
         es: {
@@ -216,7 +225,12 @@
           desc:          (from ? from + ' te ha regalado' : 'Alguien que te quiere te ha regalado') + ' el proceso 1:1 con tus pesadillas con Camila Figueroa — 4 sesiones individuales para trabajar directamente con las pesadillas que quieres trabajar y reducir su frecuencia e intensidad. Usa el calendario de abajo para agendar tus sesiones.',
           bookingEyebrow:'Agenda Tus Sesiones',
           bookingTitle:  'Elige los horarios que mejor te convengan',
-          bookingSub:    'Selecciona un horario, confírmalo, y repite hasta completar las 4 sesiones.',
+          bookingSub:    'Elige un horario en el calendario y confírmalo. Luego presiona el botón debajo del calendario para agendar la siguiente, hasta completar las 4 sesiones.',
+          step:          'Sesión {n} de 4',
+          next:          'Ya agendé la sesión {n} — agendar la siguiente →',
+          last:          'Ya agendé las 4 sesiones ✓',
+          doneTitle:     '¡Listo! Tus 4 sesiones están agendadas',
+          done:          'Recibirás un correo de confirmación por cada sesión. Nos vemos pronto.',
           pageTitle:     'Un Regalo de 1:1 con tus Pesadillas · yoduermoasi',
         }
       }
@@ -243,7 +257,42 @@
     // nightmares gift, Calendly (single session) for the dream session gift.
     if (product === 'pesadillas') {
       document.getElementById('bookingWidget').outerHTML =
-        '<iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2IDo9vrKVZko46Hp8biTlIv1X7ZyUrEJEggi0qS_y1h0W0uRne4abqWxnZmn21KUKO7tqaLyJ3?gv=true" style="min-width:280px;width:100%;height:660px;border:none;border-radius:6px;" title="Schedule your 4 sessions"></iframe>';
+        '<div id="bookingSteps">' +
+          '<p class="booking-step" id="bookingStep"></p>' +
+          '<iframe id="bookingCal" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2IDo9vrKVZko46Hp8biTlIv1X7ZyUrEJEggi0qS_y1h0W0uRne4abqWxnZmn21KUKO7tqaLyJ3?gv=true" style="min-width:280px;width:100%;height:660px;border:none;border-radius:6px;" title="Schedule your 4 sessions"></iframe>' +
+          '<button class="booking-next" id="bookingNextBtn"></button>' +
+        '</div>' +
+        '<div class="booking-done" id="bookingDone" hidden>' +
+          '<div class="booking-title"></div><p class="booking-sub"></p>' +
+        '</div>';
+
+      // Google appointment schedules book one slot at a time, so walk the
+      // recipient through 4 bookings. Kept in sessionStorage to survive a reload.
+      let bookingStep = 1;
+      try { bookingStep = parseInt(sessionStorage.getItem('pesadillasBookingStep'), 10) || 1; } catch (e) {}
+      const doneEl = document.getElementById('bookingDone');
+      doneEl.querySelector('.booking-title').textContent = t.doneTitle;
+      doneEl.querySelector('.booking-sub').textContent = t.done;
+
+      const renderBookingStep = () => {
+        const done = bookingStep > 4;
+        document.getElementById('bookingSteps').hidden = done;
+        doneEl.hidden = !done;
+        if (done) return;
+        document.getElementById('bookingStep').textContent = t.step.replace('{n}', bookingStep);
+        document.getElementById('bookingNextBtn').textContent =
+          bookingStep === 4 ? t.last : t.next.replace('{n}', bookingStep);
+      };
+
+      document.getElementById('bookingNextBtn').addEventListener('click', () => {
+        bookingStep++;
+        try { sessionStorage.setItem('pesadillasBookingStep', bookingStep); } catch (e) {}
+        const cal = document.getElementById('bookingCal');
+        if (bookingStep <= 4) cal.src = cal.src;
+        renderBookingStep();
+        document.querySelector('.booking-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      renderBookingStep();
     } else {
       document.getElementById('bookingWidget').outerHTML =
         '<div class="calendly-inline-widget" data-url="https://calendly.com/yoduermoasi/dreamsession?hide_gdpr_banner=1&primary_color=c9a82a" style="min-width:280px;height:660px;"></div>';
