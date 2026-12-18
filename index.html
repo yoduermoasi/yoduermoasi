@@ -603,7 +603,14 @@
         <a href="#" class="offering-cta primary" onclick="openNightmaresModal(event)" data-i18n="pesadillas.cta">Register for 1:1 With Your Nightmares</a>
         <a href="#" class="btn-gift" onclick="openNightmaresGiftModal(event)" data-i18n="gift.btn">Gift Card</a>
       </div>
-      <div class="offering-card reveal delay-2" style="grid-column:1 / -1;">
+      <div class="offering-card reveal delay-2">
+        <div class="offering-num" data-i18n="descanso.num">4-Week Rest Process</div>
+        <h3 class="offering-title" data-i18n="descanso.title">Rest &amp; Sleep Accompaniment</h3>
+        <div class="offering-timing" data-i18n="descanso.timing">4 weekly sessions · 60 min · Virtual · $280 USD</div>
+        <div class="offering-desc" data-i18n-html="descanso.desc"><p>A one-on-one process for people who want to improve their relationship with rest. Over 4 sessions, I combine different strategies and practices so your relationship with sleep and with your dreams becomes more pleasant and restorative, fits your current moment in life, and supports your creative projects.</p><p class="offering-expect-label">What we'll work on</p><ul class="offering-expect-list"><li>Understand what shapes the way you sleep and rest.</li><li>Learn and practice tools to calm your body and mind before sleep and when you wake up.</li><li>Review your habits, schedule, and the space where you rest, and adjust what's needed.</li><li>Turn the night and sleep into a space you enjoy.</li><li>Explore your dreams through free association and active imagination.</li></ul></div>
+        <a href="#" class="offering-cta primary" onclick="openNightmaresModal(event, 'descanso')" data-i18n="descanso.cta">Sign up for the Rest Process</a>
+      </div>
+      <div class="offering-card reveal delay-3">
         <div class="offering-num" data-i18n="therapy.num">Long-term Therapy</div>
         <h3 class="offering-title" data-i18n="therapy.title">I want to start therapy.</h3>
         <div class="offering-timing" data-i18n="therapy.timing">By Appointment · 50 min · Virtual · English & Spanish</div>
@@ -1241,8 +1248,8 @@
     <div class="modal-box" style="max-width:600px;">
       <div class="modal-header" style="grid-template-columns:1fr 2rem;">
         <div>
-          <div class="modal-title" data-i18n="pesadillas.modal.title">1:1 With Your Nightmares</div>
-          <div class="modal-subtitle" data-i18n="pesadillas.modal.subtitle">4 sessions · 1 hour each</div>
+          <div class="modal-title" data-i18n="pesadillas.modal.title" data-process-key="modal.title">1:1 With Your Nightmares</div>
+          <div class="modal-subtitle" data-i18n="pesadillas.modal.subtitle" data-process-key="modal.subtitle">4 sessions · 1 hour each</div>
         </div>
         <button class="modal-close" onclick="closeNightmaresModal()" aria-label="Close">✕</button>
       </div>
@@ -1253,8 +1260,8 @@
             <div class="flow-step"><span class="flow-step-num">2</span><span data-i18n="pesadillas.flow.step2">Then schedule your 4 sessions using the calendar that appears — right here on this page.</span></div>
           </div>
           <div class="payment-summary">
-            <div class="payment-summary-amount" data-i18n="pesadillas.price.amount">$320 USD</div>
-            <div class="payment-summary-amount-secondary" data-i18n="pesadillas.price.secondary">($989.000 COP)</div>
+            <div class="payment-summary-amount" data-i18n="pesadillas.price.amount" data-process-key="price.amount">$320 USD</div>
+            <div class="payment-summary-amount-secondary" data-i18n="pesadillas.price.secondary" data-process-key="price.secondary">($989.000 COP)</div>
           </div>
           <div id="nightmares-payment-area">
             <button onclick="openNightmaresBold()" class="bold-btn">
@@ -1346,6 +1353,15 @@
         'pesadillas.done': "You'll get a confirmation email for each session. See you soon.",
         'pesadillas.schedule.help': 'Any trouble booking? Write to me at <a href="mailto:yoduermoasi@gmail.com">yoduermoasi@gmail.com</a>',
         'nightmaresGift.modal.title': 'Give 1:1 With Your Nightmares',
+        'descanso.num': '4-Week Rest Process',
+        'descanso.title': 'Rest & Sleep Accompaniment',
+        'descanso.timing': '4 weekly sessions · 60 min · Virtual · $280 USD',
+        'descanso.modal.title': 'Rest & Sleep Accompaniment',
+        'descanso.modal.subtitle': '4 weekly sessions · 60 min each',
+        'descanso.price.amount': '$280 USD',
+        'descanso.price.secondary': '($865.000 COP)',
+        'descanso.desc': '<p>A one-on-one process for people who want to improve their relationship with rest. Over 4 sessions, I combine different strategies and practices so your relationship with sleep and with your dreams becomes more pleasant and restorative, fits your current moment in life, and supports your creative projects.</p><p class="offering-expect-label">What we\'ll work on</p><ul class="offering-expect-list"><li>Understand what shapes the way you sleep and rest.</li><li>Learn and practice tools to calm your body and mind before sleep and when you wake up.</li><li>Review your habits, schedule, and the space where you rest, and adjust what\'s needed.</li><li>Turn the night and sleep into a space you enjoy.</li><li>Explore your dreams through free association and active imagination.</li></ul>',
+        'descanso.cta': 'Sign up for the Rest Process',
         'therapy.num': 'Long-term Therapy',
         'therapy.title': 'I want to start therapy.',
         'therapy.timing': 'By Appointment · 50 min · Virtual · English & Spanish',
@@ -1558,6 +1574,15 @@
         'offering.timing': 'Con Cita · 90 min · Inglés y Español',
         'offering.desc': '<p>Para quienes sienten curiosidad por entender cómo el inconsciente moldea la vida cotidiana. En este espacio usamos el sueño (o los sueños que quieres explorar) como una fuente de información que complementa tu vida despierta. Trabajamos con sus figuras, imágenes y patrones a través de ejercicios corporales, imaginativos y de diálogo, para entender qué te están mostrando, cómo se conectan con tu día a día y qué caminos nuevos abren.</p><p class="offering-expect-label">Qué puedes esperar:</p><ul class="offering-expect-list"><li>Claridad emocional sobre lo que sientes y por qué</li><li>Una comprensión más profunda de ti mismo/a y tus patrones</li><li>Pasos concretos para llevar esa comprensión a tus decisiones y tu vida diaria</li><li>Herramientas para recordar y trabajar tus sueños por tu cuenta</li></ul><p>¿No tienes un sueño para explorar? Si estás trabajando en un proyecto creativo o personal, podemos usar el mismo proceso para destrabar ideas y encontrar nuevas direcciones.</p>',
         'offering.cta': 'Sesión 1:1 de sueños',
+        'descanso.num': 'Acompañamiento de 4 semanas',
+        'descanso.title': 'Acompañamiento en descanso',
+        'descanso.timing': '4 sesiones semanales · 60 min · Virtual · $865.000 COP ($280 USD)',
+        'descanso.modal.title': 'Acompañamiento en descanso',
+        'descanso.modal.subtitle': '4 sesiones semanales · 60 min cada una',
+        'descanso.price.amount': '$865.000 COP',
+        'descanso.price.secondary': '($280 USD)',
+        'descanso.desc': '<p>Un acompañamiento individual para personas que quieren mejorar su relación con el descanso. A lo largo de 4 sesiones combino diferentes estrategias y prácticas para que tu relación con el dormir y con tus sueños se vuelva más placentera y reparadora, se integre a tu momento de vida y acompañe tus proyectos creativos.</p><p class="offering-expect-label">Lo que vamos a trabajar</p><ul class="offering-expect-list"><li>Entender los factores que influyen en la forma en la que duermes y descansas.</li><li>Aprender y practicar herramientas para calmar el cuerpo y la mente antes de dormir y al despertar.</li><li>Revisar hábitos, horarios y el espacio donde descansas, para ajustar lo necesario.</li><li>Transformar la noche y el sueño en un espacio placentero.</li><li>Explorar tus sueños por medio de la asociación libre y la imaginación activa.</li></ul>',
+        'descanso.cta': 'Inscríbete al acompañamiento',
         'pesadillas.num': 'Proceso de 4 semanas para pesadillas',
         'pesadillas.title': '1:1 con tus pesadillas',
         'pesadillas.timing': '4 sesiones · 1 hora cada una · Cupos limitados',
@@ -2134,8 +2159,18 @@
 
     /* ── NIGHTMARES PROCESS MODAL ── */
     const NIGHTMARES_BOLD_LINK = 'https://checkout.bold.co/payment/LNK_YWCB0XL40E';
-    function openNightmaresModal(e) {
+    // The nightmares modal also serves the rest process: same payment flow and
+    // the same 4-session Google calendar, only the title, price and Bold link change.
+    const PROCESS_BOLD_LINKS = { pesadillas: NIGHTMARES_BOLD_LINK, descanso: 'https://checkout.bold.co/payment/LNK_V3PXGI7IID' };
+    let processProduct = 'pesadillas';
+    function openNightmaresModal(e, product = 'pesadillas') {
       e.preventDefault();
+      processProduct = product;
+      const t = translations[currentLang];
+      document.querySelectorAll('#nightmaresModal [data-process-key]').forEach(el => {
+        el.dataset.i18n = product + '.' + el.dataset.processKey;
+        el.textContent = t[el.dataset.i18n];
+      });
       document.getElementById('nightmares-payment-wrap').style.display = 'block';
       document.getElementById('nightmares-confirmed-msg').style.display = 'none';
       document.getElementById('nightmares-payment-area').style.display = 'block';
@@ -2149,11 +2184,12 @@
     }
     function handleNightmaresModalClick(e) { if (e.target === document.getElementById('nightmaresModal')) closeNightmaresModal(); }
     function openNightmaresBold() {
-      if (!NIGHTMARES_BOLD_LINK) {
+      const link = PROCESS_BOLD_LINKS[processProduct];
+      if (!link) {
         alert(currentLang === 'es' ? 'Este link aún no está listo — escríbeme directamente a yoduermoasi@gmail.com' : 'This link isn\'t set up yet — please email yoduermoasi@gmail.com directly.');
         return;
       }
-      window.open(NIGHTMARES_BOLD_LINK, '_blank');
+      window.open(link, '_blank');
       document.getElementById('nightmares-done-wrap').style.display = 'block';
     }
     function confirmNightmaresPayment() {
