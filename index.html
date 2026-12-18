@@ -609,6 +609,7 @@
         <div class="offering-timing" data-i18n="descanso.timing">4 weekly sessions · 60 min · Virtual · $280 USD</div>
         <div class="offering-desc" data-i18n-html="descanso.desc"><p>A one-on-one process for people who want to improve their relationship with rest. Over 4 sessions, I combine different strategies and practices so your relationship with sleep and with your dreams becomes more pleasant and restorative, fits your current moment in life, and supports your creative projects.</p><p class="offering-expect-label">What we'll work on</p><ul class="offering-expect-list"><li>Understand what shapes the way you sleep and rest.</li><li>Learn and practice tools to calm your body and mind before sleep and when you wake up.</li><li>Review your habits, schedule, and the space where you rest, and adjust what's needed.</li><li>Turn the night and sleep into a space you enjoy.</li><li>Explore your dreams through free association and active imagination.</li></ul></div>
         <a href="#" class="offering-cta primary" onclick="openNightmaresModal(event, 'descanso')" data-i18n="descanso.cta">Sign up for the Rest Process</a>
+        <a href="#" class="btn-gift" onclick="openNightmaresGiftModal(event, 'descanso')" data-i18n="gift.btn">Gift Card</a>
       </div>
       <div class="offering-card reveal delay-3">
         <div class="offering-num" data-i18n="therapy.num">Long-term Therapy</div>
@@ -1199,16 +1200,16 @@
     <div class="modal-box">
       <div class="modal-header" style="grid-template-columns:1fr 2rem;">
         <div>
-          <div class="modal-title" data-i18n="nightmaresGift.modal.title">Give 1:1 With Your Nightmares</div>
-          <div class="modal-subtitle" data-i18n="pesadillas.modal.subtitle">4 sessions · 1 hour each</div>
+          <div class="modal-title" data-i18n="nightmaresGift.modal.title" data-gift-key="Gift.modal.title">Give 1:1 With Your Nightmares</div>
+          <div class="modal-subtitle" data-i18n="pesadillas.modal.subtitle" data-gift-key=".modal.subtitle">4 sessions · 1 hour each</div>
         </div>
         <button class="modal-close" onclick="closeNightmaresGiftModal()" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <div id="nightmaresGiftFormWrap">
           <div class="payment-summary">
-            <div class="payment-summary-amount" data-i18n="pesadillas.price.amount">$320 USD</div>
-            <div class="payment-summary-amount-secondary" data-i18n="pesadillas.price.secondary">($989.000 COP)</div>
+            <div class="payment-summary-amount" data-i18n="pesadillas.price.amount" data-gift-key=".price.amount">$320 USD</div>
+            <div class="payment-summary-amount-secondary" data-i18n="pesadillas.price.secondary" data-gift-key=".price.secondary">($989.000 COP)</div>
           </div>
           <div class="gift-name-group">
             <label class="gift-name-label" data-i18n="gift.name.label">Your name (so they know who it's from)</label>
@@ -1353,6 +1354,7 @@
         'pesadillas.done': "You'll get a confirmation email for each session. See you soon.",
         'pesadillas.schedule.help': 'Any trouble booking? Write to me at <a href="mailto:yoduermoasi@gmail.com">yoduermoasi@gmail.com</a>',
         'nightmaresGift.modal.title': 'Give 1:1 With Your Nightmares',
+        'descansoGift.modal.title': 'Give the Rest & Sleep Accompaniment',
         'descanso.num': '4-Week Rest Process',
         'descanso.title': 'Rest & Sleep Accompaniment',
         'descanso.timing': '4 weekly sessions · 60 min · Virtual · $280 USD',
@@ -1604,6 +1606,7 @@
         'pesadillas.done': 'Recibirás un correo de confirmación por cada sesión. Nos vemos pronto.',
         'pesadillas.schedule.help': '¿Problemas para agendar? Escríbeme a <a href="mailto:yoduermoasi@gmail.com">yoduermoasi@gmail.com</a>',
         'nightmaresGift.modal.title': 'Regala 1:1 con tus pesadillas',
+        'descansoGift.modal.title': 'Regala el acompañamiento en descanso',
         'therapy.num': 'Terapia a largo plazo',
         'therapy.title': 'Quiero iniciar un proceso terapéutico.',
         'therapy.timing': 'Con Cita · 50 min · Virtual · Inglés y Español',
@@ -2103,8 +2106,24 @@
     }
 
     /* ── NIGHTMARES GIFT CARD MODAL (single fixed price) ── */
-    function openNightmaresGiftModal(e) {
+    // Gift modal for the 4-session processes; title, price, Bold link and the
+    // gift page product follow giftProduct.
+    const PROCESS_GIFT = {
+      pesadillas: { name: 'Nightmares', amount: '$320 USD / $989.000 COP' },
+      descanso:   { name: 'Rest Process', amount: '$280 USD / $865.000 COP' }
+    };
+    let giftProduct = 'pesadillas';
+    function openNightmaresGiftModal(e, product = 'pesadillas') {
       e.preventDefault();
+      giftProduct = product;
+      const t = translations[currentLang];
+      const prefix = product === 'descanso' ? 'descanso' : 'pesadillas';
+      const titlePrefix = product === 'descanso' ? 'descanso' : 'nightmares';
+      document.querySelectorAll('#nightmaresGiftModal [data-gift-key]').forEach(el => {
+        const k = el.dataset.giftKey;
+        el.dataset.i18n = (k.startsWith('Gift') ? titlePrefix : prefix) + k;
+        el.textContent = t[el.dataset.i18n];
+      });
       document.getElementById('nightmaresGiftGiverName').value = '';
       document.getElementById('nightmaresGiftGiverEmail').value = '';
       document.getElementById('nightmaresGiftEmailError').style.display = 'none';
@@ -2133,23 +2152,25 @@
       document.getElementById('nightmaresGiftProceedBtn').style.display = 'none';
 
       const name = document.getElementById('nightmaresGiftGiverName').value.trim();
-      const url  = 'https://yoduermoasi.github.io/yoduermoasi/gift.html?product=pesadillas'
+      const url  = 'https://yoduermoasi.github.io/yoduermoasi/gift.html?product=' + giftProduct
         + (name ? '&from=' + encodeURIComponent(name) : '') + '&lang=' + currentLang;
 
       document.getElementById('nightmaresGiftLinkReveal').style.display = 'block';
 
       // Notify Camila so she can send the gift link after verifying payment
       const fd = new FormData();
-      fd.append('_subject', 'Nightmares Gift Card Purchase — $320 USD / $989.000 COP');
+      const g = PROCESS_GIFT[giftProduct];
+      fd.append('_subject', g.name + ' Gift Card Purchase — ' + g.amount);
       fd.append('name',  name  || 'Anonymous');
       fd.append('email', email);
-      fd.append('amount', '$320 USD / $989.000 COP');
+      fd.append('amount', g.amount);
       fd.append('gift_link', url);
       fetch('https://formspree.io/f/xbdqblkd', { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } }).catch(() => {});
     }
     function openNightmaresGiftBold() {
-      if (!NIGHTMARES_BOLD_LINK) return;
-      window.open(NIGHTMARES_BOLD_LINK, '_blank');
+      const link = PROCESS_BOLD_LINKS[giftProduct];
+      if (!link) return;
+      window.open(link, '_blank');
       document.getElementById('nightmares-gift-done-wrap').style.display = 'block';
     }
     function confirmNightmaresGiftPayment() {

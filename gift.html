@@ -233,6 +233,46 @@
           done:          'Recibirás un correo de confirmación por cada sesión. Nos vemos pronto.',
           pageTitle:     'Un Regalo de 1:1 con tus Pesadillas · yoduermoasi',
         }
+      },
+      descanso: {
+        en: {
+          eyebrow:       '✦ A Rest & Sleep Accompaniment Gift ✦',
+          forYou:        'For You',
+          fromLine:      from ? 'A gift from ' + from : 'A gift from someone who loves you',
+          sessionBadge:  'Rest & Sleep Accompaniment',
+          sessionTitle:  'with Camila Figueroa',
+          sessionWith:   'Psychologist & Dream Practitioner',
+          sessionMeta:   '4 weekly sessions · 1 hour each',
+          desc:          (from ? from + ' has gifted you' : 'Someone you love has gifted you') + ' the Rest & Sleep Accompaniment with Camila Figueroa — 4 individual sessions to make your relationship with sleep and with your dreams more pleasant and restorative. Use the calendar below to schedule your sessions.',
+          bookingEyebrow:'Schedule Your Sessions',
+          bookingTitle:  'Pick the times that work best for you',
+          bookingSub:    'Pick a time in the calendar and confirm it. Then press the button below the calendar to book the next one, until all 4 sessions are booked.',
+          step:          'Session {n} of 4',
+          next:          'I booked session {n} — book the next one →',
+          last:          "I've booked all 4 sessions ✓",
+          doneTitle:     'All 4 sessions are booked!',
+          done:          "You'll get a confirmation email for each session. See you soon.",
+          pageTitle:     'A Rest & Sleep Accompaniment Gift · yoduermoasi',
+        },
+        es: {
+          eyebrow:       '✦ Un Regalo de Acompañamiento en Descanso ✦',
+          forYou:        'Para Ti',
+          fromLine:      from ? 'Un regalo de ' + from : 'Un regalo de alguien que te quiere',
+          sessionBadge:  'Acompañamiento en Descanso',
+          sessionTitle:  'con Camila Figueroa',
+          sessionWith:   'Psicóloga y Practicante de Sueños',
+          sessionMeta:   '4 sesiones semanales · 1 hora cada una',
+          desc:          (from ? from + ' te ha regalado' : 'Alguien que te quiere te ha regalado') + ' el acompañamiento en descanso con Camila Figueroa — 4 sesiones individuales para que tu relación con el dormir y con tus sueños se vuelva más placentera y reparadora. Usa el calendario de abajo para agendar tus sesiones.',
+          bookingEyebrow:'Agenda Tus Sesiones',
+          bookingTitle:  'Elige los horarios que mejor te convengan',
+          bookingSub:    'Elige un horario en el calendario y confírmalo. Luego presiona el botón debajo del calendario para agendar la siguiente, hasta completar las 4 sesiones.',
+          step:          'Sesión {n} de 4',
+          next:          'Ya agendé la sesión {n} — agendar la siguiente →',
+          last:          'Ya agendé las 4 sesiones ✓',
+          doneTitle:     '¡Listo! Tus 4 sesiones están agendadas',
+          done:          'Recibirás un correo de confirmación por cada sesión. Nos vemos pronto.',
+          pageTitle:     'Un Regalo de Acompañamiento en Descanso · yoduermoasi',
+        }
       }
     };
 
@@ -255,7 +295,8 @@
 
     // Swap the booking widget: Google Calendar (4 individual sessions) for the
     // nightmares gift, Calendly (single session) for the dream session gift.
-    if (product === 'pesadillas') {
+    // Both 4-session processes share the same Google calendar.
+    if (product === 'pesadillas' || product === 'descanso') {
       document.getElementById('bookingWidget').outerHTML =
         '<div id="bookingSteps">' +
           '<p class="booking-step" id="bookingStep"></p>' +
