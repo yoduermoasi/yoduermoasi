@@ -277,6 +277,7 @@
     .offerings-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: start; }
     .offerings-testimonials { display: flex; flex-direction: column; gap: 1rem; }
     .offering-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(30,60,100,0.14), inset 0 1px 0 rgba(255,255,255,0.9); }
+    #terapia { scroll-margin-top: 6rem; }
     .offering-card.featured { background: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.96); }
     .offering-num { font-family: var(--ff-display); font-size: 0.63rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sun-deep); margin-bottom: 1.75rem; display: inline-block; background: rgba(255,255,255,0.55); padding: 0.2rem 0.65rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.8); }
     .offering-title { font-family: var(--ff-display); font-size: 1.65rem; font-weight: 400; line-height: 1.2; color: var(--navy); margin-bottom: 1rem; }
@@ -556,7 +557,7 @@
       <h1 class="hero-headline reveal delay-1" data-i18n="hero.headline">A space for you (and your dreams).</h1>
       <div class="hero-actions reveal delay-3">
         <a href="#offerings" class="btn-primary" data-i18n="hero.book">1:1 Dream Session</a>
-        <a href="#offerings" class="btn-ghost" data-i18n="hero.therapy">Click here to start therapy</a>
+        <a href="#terapia" class="btn-ghost" data-i18n="hero.therapy">Click here to start therapy</a>
       </div>
       <p class="hero-language reveal delay-4" data-i18n="hero.language">Sessions in English & Spanish</p>
     </div>
@@ -611,7 +612,7 @@
         <a href="#" class="offering-cta primary" onclick="openNightmaresModal(event, 'descanso')" data-i18n="descanso.cta">Sign up for the Rest Process</a>
         <a href="#" class="btn-gift" onclick="openNightmaresGiftModal(event, 'descanso')" data-i18n="gift.btn">Gift Card</a>
       </div>
-      <div class="offering-card reveal delay-3">
+      <div class="offering-card reveal delay-3" id="terapia">
         <div class="offering-num" data-i18n="therapy.num">Long-term Therapy</div>
         <h3 class="offering-title" data-i18n="therapy.title">I want to start therapy.</h3>
         <div class="offering-timing" data-i18n="therapy.timing">By Appointment · 50 min · Virtual · English & Spanish</div>
