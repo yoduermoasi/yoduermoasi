@@ -233,6 +233,55 @@
 
       <span class="events-label" style="margin-top:2.5rem;">Próximos talleres</span>
 
+      <!-- EVENT CARD: Sueños en Colectivo 2027 waitlist (no date or price yet) -->
+      <div class="event-card" id="colectivo-2027">
+        <div class="event-card-header" onclick="toggleCard('colectivo-2027')">
+          <div class="event-card-left">
+            <div class="event-badge open">Lista de espera abierta</div>
+            <div class="event-name">Sueños en Colectivo 2027</div>
+            <div class="event-meta">Serie grupal online · Próximamente</div>
+          </div>
+          <div class="event-toggle">
+            Ver más <span class="event-toggle-arrow">↓</span>
+          </div>
+        </div>
+
+        <div class="event-detail">
+          <div class="event-detail-inner">
+
+            <p class="event-subtitle">Un espacio grupal para la exploración de sueños.</p>
+            <p class="event-tagline">Basada en la metodología de Social Dreaming Matrix, en esta serie compartimos sueños, escuchamos sueños e identificamos conexiones, imágenes y temas en común, dejando que se relacionen entre sí a través de la asociación libre.</p>
+            <p class="event-tagline">A diferencia de las sesiones individuales, el foco no está en interpretar el sueño de quien lo comparte. Exploramos los sueños como expresiones de realidades compartidas y como una ventana a los contextos sociales, culturales, políticos y sistémicos que habitamos.</p>
+
+            <div class="registro-box" id="colectivoWaitlistBox">
+              <div id="colectivoWaitlistFormWrap">
+                <p class="registro-title">Únete a la lista de espera</p>
+                <p class="registro-text">Las fechas y el valor de la nueva serie aún no están definidos. Déjame tus datos y serás de las primeras personas en enterarte cuando abran las inscripciones.</p>
+                <form id="colectivoWaitlistForm" class="waitlist-form" onsubmit="submitColectivoWaitlist(event)">
+                  <input type="hidden" name="_subject" value="Lista de espera — Sueños en Colectivo 2027"/>
+                  <input type="hidden" name="lista" value="Sueños en Colectivo 2027"/>
+                  <div class="form-field">
+                    <label class="contact-label">Nombre *</label>
+                    <input type="text" name="name" required class="contact-input" placeholder="Tu nombre"/>
+                  </div>
+                  <div class="form-field">
+                    <label class="contact-label">Correo electrónico *</label>
+                    <input type="email" name="email" required class="contact-input" placeholder="tu@correo.com"/>
+                  </div>
+                  <button type="submit" id="colectivoWaitlistBtn" class="registro-btn" style="width:100%;">Unirme a la lista de espera</button>
+                </form>
+              </div>
+              <div id="colectivoWaitlistThankYou" style="display:none;">
+                <p class="registro-title">¡Ya estás en la lista!</p>
+                <p class="registro-text" style="margin-bottom:0;">Te escribiré apenas abran las inscripciones de Sueños en Colectivo 2027.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- / EVENT CARD -->
+
       <!-- EVENT CARD: Sueños en Colectivo (links out to its own info + registration page) -->
       <div class="event-card" id="card-colectivo" onclick="window.location.href='registro-suenos-en-colectivo.html'">
         <div class="event-card-header">
@@ -369,6 +418,29 @@
         if (res.ok) {
           document.getElementById('waitlistFormWrap').style.display = 'none';
           document.getElementById('waitlistThankYou').style.display = 'block';
+        } else {
+          btn.textContent = 'Intentar de nuevo';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Intentar de nuevo';
+        btn.disabled = false;
+      }
+    }
+    async function submitColectivoWaitlist(e) {
+      e.preventDefault();
+      const btn = document.getElementById('colectivoWaitlistBtn');
+      btn.textContent = 'Enviando…';
+      btn.disabled = true;
+      try {
+        const res = await fetch('https://formspree.io/f/xbdqblkd', {
+          method: 'POST',
+          body: new FormData(e.target),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          document.getElementById('colectivoWaitlistFormWrap').style.display = 'none';
+          document.getElementById('colectivoWaitlistThankYou').style.display = 'block';
         } else {
           btn.textContent = 'Intentar de nuevo';
           btn.disabled = false;
